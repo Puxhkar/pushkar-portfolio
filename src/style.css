@@ -1,0 +1,36 @@
+/* =====================================================================================================
+   Pushkar Gupta — portfolio. Red, black and paper; a print-shop feel with chunky offset shadows.
+   ===================================================================================================== */
+:root {
+  --red: #e3131b;
+  --red-deep: #a80c12;
+  --red-text: #c10e15;   /* red for small text on paper: passes WCAG AA contrast */
+  --ink: #0d0d0f;
+  --ink-2: #1b1b1f;
+  --paper: #f8f4ee;
+  --paper-2: #ebe5dc;
+  --line: rgb(0 0 0 / 0.07);
+  --gutter: clamp(16px, 3vw, 44px);
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --shadow: 6px 6px 0 var(--ink);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 clamp(16px, 1.05vw + 10px, 19px)/1.55 var(--display); font-stretch: 100%;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--red); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+
