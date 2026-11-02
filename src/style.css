@@ -34,3 +34,21 @@ a { color: inherit; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; }
 .skip:focus { top: 12px; }
 
+/* ------------------------------------------------------------------ section themes + the vertical print grid */
+.sec { position: relative; padding: clamp(96px, 14vh, 160px) 0; isolation: isolate; }
+.sec::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), var(--grid) calc(100% / 12 - 1px) calc(100% / 12)); }
+.sec + .sec::before, .foot::before { /* checkerboard seam between sections, like a print registration strip */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 1;
+  background: conic-gradient(var(--seam) 25%, transparent 0 50%, var(--seam) 0 75%, transparent 0) 0 0 / 6px 6px; }
+[data-theme="red"] { --bg: var(--red); --fg: var(--paper); --muted: rgb(248 244 238 / .78); --grid: rgb(255 255 255 / .09); --seam: var(--ink); --accent: var(--ink); background: var(--red); color: var(--paper); }
+[data-theme="ink"] { --bg: var(--ink); --fg: var(--paper); --muted: rgb(248 244 238 / .64); --grid: rgb(255 255 255 / .06); --seam: var(--red); --accent: var(--red); background: var(--ink); color: var(--paper); }
+[data-theme="paper"] { --bg: var(--paper); --fg: var(--ink); --muted: rgb(13 13 15 / .64); --grid: rgb(0 0 0 / .06); --seam: var(--ink); --accent: var(--red); background: var(--paper); color: var(--ink); }
+.wrap { width: min(1440px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* leave room for the mascot on whichever side he stands */
+@media (min-width: 900px) {
+  .side-left .wrap { padding-left: max(var(--gutter), calc(min(8.5vw, 14vh) * 3.3 + var(--gutter) + 24px)); }
+  .side-right .wrap { padding-right: max(var(--gutter), calc(min(8.5vw, 14vh) * 3.3 + var(--gutter) + 24px)); }
+}
+
