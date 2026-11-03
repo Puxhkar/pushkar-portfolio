@@ -52,3 +52,30 @@ a { color: inherit; }
   .side-right .wrap { padding-right: max(var(--gutter), calc(min(8.5vw, 14vh) * 3.3 + var(--gutter) + 24px)); }
 }
 
+/* ------------------------------------------------------------------ header */
+.head { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start; padding: 20px var(--gutter); pointer-events: none; color: var(--head-fg, var(--paper)); transition: color .35s var(--ease); }
+html[data-head="paper"] .head { --head-fg: var(--ink); }
+html[data-head="paper"] .pill { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--red); }
+html[data-head="red"] .pill { box-shadow: 4px 4px 0 var(--ink); }
+.head > * { pointer-events: auto; }
+.head__id { text-decoration: none; line-height: 1.15; }
+.head__id strong { display: block; font-weight: 700; font-size: clamp(17px, 1.5vw, 24px); font-stretch: 110%; }
+.head__id span { font-size: clamp(15px, 1.35vw, 22px); font-weight: 400; opacity: .9; }
+.head__nav { display: flex; gap: clamp(12px, 2vw, 28px); align-items: center; font-weight: 600; }
+.head__nav a:not(.pill) { text-decoration: none; position: relative; }
+.head__nav a:not(.pill)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+.head__nav a:not(.pill):hover::after { transform: scaleX(1); transform-origin: left; }
+.pill { display: inline-flex; gap: .5em; align-items: center; background: var(--paper); color: var(--ink); text-decoration: none; padding: .62em 1.1em; border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.pill:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.pill:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+@media (max-width: 640px) { .head__nav a:not(.pill) { display: none; } }
+
+/* ------------------------------------------------------------------ type */
+em { font-style: normal; }
+.kicker, .label { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+.label::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--accent); margin-right: 10px; vertical-align: -1px; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: .92; font-stretch: 112%; }
+.big { font-size: clamp(54px, 9vw, 150px); }
+.big em, .contact__title em { color: var(--red); }
+[data-theme="red"] .big em { color: var(--ink); }
+
