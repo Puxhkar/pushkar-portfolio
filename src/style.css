@@ -79,3 +79,14 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
 .big em, .contact__title em { color: var(--red); }
 [data-theme="red"] .big em { color: var(--ink); }
 
+/* ------------------------------------------------------------------ hero */
+.hero { min-height: 100svh; display: flex; align-items: flex-end; padding-bottom: clamp(48px, 9vh, 110px); }
+.hero__inner { position: relative; }
+.hero__title { font-size: clamp(50px, 7.4vw, 136px); max-width: 10.5ch; }
+@media (min-width: 900px) { .hero__inner { padding-right: 36vw; } }
+.hero__title em { font-weight: 300; font-stretch: 95%; font-style: italic; letter-spacing: -.02em; color: var(--ink); }
+.hero__sub { max-width: 34ch; margin: 28px 0 0; font-size: clamp(18px, 1.5vw, 24px); color: var(--muted); }
+.scroll-cue { position: absolute; right: var(--gutter); bottom: 0; display: none; }
+@media (max-width: 899px) { .hero__title { max-width: 9ch; } .hero { padding-bottom: 34svh; } }
+@media (max-width: 600px) { .hero__title { font-size: 44px; } .hero__sub { font-size: 17px; margin-top: 18px; } .kicker { margin-bottom: 14px; } }
+
