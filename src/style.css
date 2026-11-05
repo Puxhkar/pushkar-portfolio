@@ -90,3 +90,15 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
 @media (max-width: 899px) { .hero__title { max-width: 9ch; } .hero { padding-bottom: 34svh; } }
 @media (max-width: 600px) { .hero__title { font-size: 44px; } .hero__sub { font-size: 17px; margin-top: 18px; } .kicker { margin-bottom: 14px; } }
 
+/* ------------------------------------------------------------------ about */
+.about__lead { font-size: clamp(26px, 3.2vw, 52px); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; max-width: 26ch; margin: 0; font-stretch: 105%; }
+.about__lead mark { background: none; color: var(--red); }
+.facts { list-style: none; padding: 0; margin: clamp(48px, 7vh, 80px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.fact { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: var(--shadow); padding: 18px 20px 20px; display: grid; gap: 2px; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.fact:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 9px 9px 0 var(--ink); }
+.fact > span { font: 700 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.fact b { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.1; font-stretch: 110%; margin-top: 6px; }
+.fact small { font-size: 14px; opacity: .75; }
+.fact--red { background: var(--red); color: var(--paper); }
+.fact--ink { background: var(--ink); color: var(--paper); }
+
