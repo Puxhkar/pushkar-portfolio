@@ -102,3 +102,9 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
 .fact--red { background: var(--red); color: var(--paper); }
 .fact--ink { background: var(--ink); color: var(--paper); }
 
+/* ------------------------------------------------------------------ work index */
+.index { list-style: none; padding: 0; margin: 56px 0 0; border-top: 2px solid rgb(255 255 255 / .16); }
+.index a { display: flex; align-items: baseline; gap: 22px; padding: 18px 0; border-bottom: 2px solid rgb(255 255 255 / .16); text-decoration: none; font-size: clamp(24px, 2.6vw, 40px); font-weight: 700; letter-spacing: -.02em; transition: color .25s, padding .35s var(--ease); }
+.index a span { font: 700 13px var(--mono); color: var(--red); }
+.index a:hover { color: var(--red); padding-left: 14px; }
+
