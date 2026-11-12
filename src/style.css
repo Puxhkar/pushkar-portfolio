@@ -195,3 +195,26 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
 .marquee__row--rev span { background: var(--paper); color: var(--red); }
 @keyframes marq { to { transform: translateX(-50%); } }
 
+/* ------------------------------------------------------------------ contact */
+.contact { min-height: 100svh; padding-top: clamp(96px, 13vh, 140px); padding-bottom: 42vh; }
+.contact__inner { text-align: center; display: grid; justify-items: center; }
+.contact__title { font-size: clamp(46px, 7.2vw, 124px); max-width: 15ch; }
+.contact__links { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 40px; }
+.btn { font-size: clamp(16px, 1.2vw, 19px); box-shadow: 5px 5px 0 var(--red); }
+.btn--red { background: var(--red); color: var(--paper); box-shadow: 5px 5px 0 var(--paper); }
+.btn--red:hover { box-shadow: 7px 7px 0 var(--paper); }
+
+.foot { position: relative; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px var(--gutter); font: 500 13px/1.5 var(--mono); color: rgb(248 244 238 / .7); }
+.foot p { margin: 0; }
+.foot p:last-child { max-width: 36ch; text-align: right; }
+@media (max-width: 700px) { .foot { padding-bottom: 150px; } .foot p:last-child { text-align: left; } }
+.foot code { color: var(--red); }
+
+/* ------------------------------------------------------------------ motion helpers */
+.split-line { display: block; overflow: clip; padding-bottom: .06em; margin-bottom: -.06em; }
+.split-word { white-space: nowrap; }
+[data-reveal], [data-reveal-group] > * { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
