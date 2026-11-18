@@ -32,7 +32,7 @@
 
   <main id="top">
     <!-- ============================================================ HERO -->
-    <section class="sec hero" data-theme="red">
+    <section class="sec hero" data-theme="red" data-mascot="hero" data-mascot-say="Hey, I'm *Pushkar*. Scroll down and I'll show you around.">
       <div class="wrap hero__inner">
         <p class="kicker" data-reveal>AI &amp; ML engineer · Full-stack developer · Pune, India</p>
         <h1 class="hero__title" data-split>I build AI that <em>talks</em> and worlds you can <em>drive.</em></h1>
@@ -42,10 +42,10 @@
     </section>
 
     <!-- ============================================================ ABOUT -->
-    <section class="sec about side-left" id="about" data-theme="paper">
+    <section class="sec about side-left" id="about" data-theme="paper" data-mascot="left" data-mascot-say="I'm the *small, dotty* version. The real one writes more code.">
       <div class="wrap">
         <p class="label" data-reveal>About</p>
-        <p class="about__lead" data-split="words">
+        <p class="about__lead" data-split="words" data-mascot-gesture="think">
           I'm an AI &amp; ML engineering student at Newton School of Technology. I work across the whole stack — <mark>Postgres schemas</mark>,
           <mark>Node APIs</mark>, <mark>React frontends</mark> — and lately <mark>voice agents</mark> and <mark>3D worlds</mark>.
           I like building things that solve real problems, like the mess system I made for my own college.
@@ -60,10 +60,10 @@
     </section>
 
     <!-- ============================================================ WORK -->
-    <section class="sec work-intro side-right" id="work" data-theme="ink">
+    <section class="sec work-intro side-right" id="work" data-theme="ink" data-mascot="right" data-mascot-say="Four favourites. I *dressed up* for each one.">
       <div class="wrap">
         <p class="label" data-reveal>Selected work</p>
-        <h2 class="big" data-split>Things I've <em>built</em></h2>
+        <h2 class="big" data-split data-mascot-gesture="point">Things I've <em>built</em></h2>
         <ol class="index" data-reveal-group>
           <li><a href="#p-estate" data-scroll><span>01</span>My Digital Home</a></li>
           <li><a href="#p-kavach" data-scroll><span>02</span>Kavach</a></li>
@@ -74,7 +74,7 @@
     </section>
 
     <!-- 01 — the estate -->
-    <section class="sec project side-left" id="p-estate" data-theme="ink">
+    <section class="sec project side-left" id="p-estate" data-theme="ink" data-mascot="left" data-mascot-say="This one has a *Porsche* you can actually drive. Helmet on.">
       <div class="wrap project__grid">
         <header class="project__head">
           <p class="project__no">01 · 3D web · 2026</p>
@@ -82,7 +82,7 @@
           <p class="project__pitch" data-reveal>A walkable 3D estate I modelled in Blender and brought to the browser. Walk, swim, ride the lift to the rooftop DJ lounge — or take the Porsche 911 GT3 RS out on the lane.</p>
           <ul class="tags" data-reveal><li>three.js</li><li>Rapier physics</li><li>Blender</li><li>GLSL</li><li>Web Audio</li></ul>
         </header>
-        <div class="media">
+        <div class="media" data-mascot-gesture="thumbs">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>pushkar.estate</span></div>
             <video src="/media/estate.mp4" poster="/media/estate-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Driving the Porsche through the estate gate"></video>
@@ -96,7 +96,7 @@
     </section>
 
     <!-- 02 — Kavach -->
-    <section class="sec project side-right" id="p-kavach" data-theme="red">
+    <section class="sec project side-right" id="p-kavach" data-theme="red" data-mascot="right" data-mascot-say="Kavach *calls your voice agent* and talks to it like a real customer would.">
       <div class="wrap project__grid project__grid--flip">
         <header class="project__head">
           <p class="project__no">02 · Voice AI · 2026</p>
@@ -105,7 +105,7 @@
           <ul class="tags" data-reveal><li>TypeScript</li><li>Voice agents</li><li>Gnani speech</li><li>LLMs</li></ul>
           <p class="links" data-reveal><a href="https://github.com/Puxhkar/kavach" target="_blank" rel="noopener">GitHub ↗</a></p>
         </header>
-        <div class="media">
+        <div class="media" data-mascot-gesture="point">
           <figure class="frame frame--browser kavach" data-parallax aria-label="Illustration of a Kavach test call">
             <div class="frame__bar"><i></i><i></i><i></i><span>kavach · test run #128</span></div>
             <div class="kv">
@@ -133,7 +133,7 @@
     </section>
 
     <!-- 03 — Splitr.AI -->
-    <section class="sec project side-left" id="p-splitr" data-theme="paper">
+    <section class="sec project side-left" id="p-splitr" data-theme="paper" data-mascot="left" data-mascot-say="Type an expense in *plain English*. Gemini does the maths.">
       <div class="wrap project__grid">
         <header class="project__head">
           <p class="project__no">03 · AI SaaS · Jan 2026</p>
@@ -142,7 +142,7 @@
           <ul class="tags" data-reveal><li>Next.js</li><li>React 19</li><li>Gemini API</li><li>Clerk</li><li>Resend</li></ul>
           <p class="links" data-reveal><a href="https://splitr-ecru.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Puxhkar/ai-splitwise" target="_blank" rel="noopener">GitHub ↗</a></p>
         </header>
-        <div class="media">
+        <div class="media" data-mascot-gesture="think">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>splitr-ecru.vercel.app</span></div>
             <img src="/media/splitr-desktop.webp" alt="Splitr.AI landing page: Split expenses. Keep the friendship." loading="lazy" />
@@ -155,7 +155,7 @@
     </section>
 
     <!-- 04 — StudentCodeBox -->
-    <section class="sec project side-right" id="p-codebox" data-theme="ink">
+    <section class="sec project side-right" id="p-codebox" data-theme="ink" data-mascot="right" data-mascot-say="I built a whole *coding school*. Then I gave myself a hat.">
       <div class="wrap project__grid project__grid--flip">
         <header class="project__head">
           <p class="project__no">04 · EdTech SaaS · Nov 2025</p>
@@ -164,7 +164,7 @@
           <ul class="tags" data-reveal><li>Next.js</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Clerk</li></ul>
           <p class="links" data-reveal><a href="https://codebox2-0-seven.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Puxhkar/codebox2.0" target="_blank" rel="noopener">GitHub ↗</a></p>
         </header>
-        <div class="media">
+        <div class="media" data-mascot-gesture="cheer">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>codebox2-0-seven.vercel.app</span></div>
             <img src="/media/codebox-desktop.webp" alt="StudentCodeBox: Start your coding adventure, pixel-art hero" loading="lazy" />
@@ -177,10 +177,10 @@
     </section>
 
     <!-- ============================================================ MORE -->
-    <section class="sec more side-left" data-theme="paper">
+    <section class="sec more side-left" data-theme="paper" data-mascot="left" data-mascot-say="A few more from the *workshop*.">
       <div class="wrap">
         <p class="label" data-reveal>More projects</p>
-        <ul class="rows" data-reveal-group>
+        <ul class="rows" data-reveal-group data-mascot-gesture="peace">
           <li><a href="https://github.com/Puxhkar" target="_blank" rel="noopener"><b>MessMatee</b><span>Mess management for my college — QR entry, live orders, auto reports</span><i>Next.js · Prisma · PostgreSQL</i><em>↗</em></a></li>
           <li><a href="https://github.com/Puxhkar/virtual-space" target="_blank" rel="noopener"><b>Virtual Space</b><span>A 2D spatial office with proximity voice &amp; video and private rooms</span><i>TypeScript · WebRTC</i><em>↗</em></a></li>
           <li><a href="https://medicore-five-roan.vercel.app" target="_blank" rel="noopener"><b>MediCore</b><span>Find doctors and book appointments, with a patient dashboard</span><i>JavaScript · Live</i><em>↗</em></a></li>
@@ -190,10 +190,10 @@
     </section>
 
     <!-- ============================================================ EXPERIENCE + SKILLS -->
-    <section class="sec exp side-right" data-theme="red">
+    <section class="sec exp side-right" data-theme="red" data-mascot="right" data-mascot-say="Right now: *freelancing*, studying AI, shipping on weekends.">
       <div class="wrap">
         <p class="label" data-reveal>Experience</p>
-        <ol class="timeline" data-reveal-group>
+        <ol class="timeline" data-reveal-group data-mascot-gesture="thumbs">
           <li><time>Sep 2025 — now</time><div><b>Freelance Developer</b><span>MindreaderBio.Tech · USA (remote)</span><p>Built an investor dashboard in Next.js + Tailwind for tracking diversified portfolios and reading in-depth clinical analysis reports.</p></div></li>
           <li><time>2024 — 2028</time><div><b>B.E. Artificial Intelligence &amp; ML</b><span>Newton School of Technology · ADYPU, Pune</span><p>CGPA 7.8 / 10.</p></div></li>
           <li><time>Jan 2025</time><div><b>Web Dev Competition — Certificate of Achievement</b><span>NIRMAN Dev Club · NST-ADYPU</span></div></li>
@@ -209,10 +209,10 @@
     </section>
 
     <!-- ============================================================ CONTACT -->
-    <section class="sec contact" id="contact" data-theme="ink">
+    <section class="sec contact" id="contact" data-theme="ink" data-mascot="center" data-mascot-say="That's the tour! *Say hi* — I'll pass it on.">
       <div class="wrap contact__inner">
         <p class="label" data-reveal>Contact</p>
-        <h2 class="contact__title" data-split>Let's build something that <em>moves.</em></h2>
+        <h2 class="contact__title" data-split data-mascot-gesture="wave">Let's build something that <em>moves.</em></h2>
         <div class="contact__links" data-reveal-group>
           <a class="btn btn--red" href="mailto:pushkar.gupta@adypu.edu.in">pushkar.gupta@adypu.edu.in</a>
           <a class="btn" href="https://github.com/Puxhkar" target="_blank" rel="noopener">GitHub ↗</a>
@@ -226,6 +226,24 @@
     <p>© 2026 Pushkar Gupta</p>
     <p>Built with three.js, GSAP and far too many dots. Psst — open the console and try <code>pushkar.dance()</code>.<br><small>Porsche model in the estate clip: “Porsche 911 GT3” by ChevroletSS, CC BY 4.0.</small></p>
   </footer>
+
+  <!-- ============================================================ the mascot -->
+  <div class="mascot-layer" aria-hidden="true"><canvas></canvas></div>
+  <div class="mascot-hit" role="button" tabindex="0" aria-haspopup="menu" aria-label="Mini Pushkar, the site mascot. Press Enter for tricks. With a mouse: click to poke, drag to throw, triple-click for tricks."></div>
+  <div class="mascot-bubble" role="dialog" aria-label="Mini Pushkar">
+    <div class="mascot-bubble__body">
+      <p class="mascot-bubble__text" aria-live="polite"></p>
+      <div class="mascot-menu" hidden>
+        <p>Pick a trick</p>
+        <div>
+          <button value="wave">👋 Wave</button><button value="dance">🕺 Dance</button><button value="cheer">🙌 Cheer</button><button value="think">🤔 Think</button>
+          <button value="peace">✌️ Peace</button><button value="ears">🙉 Ears</button><button value="sneeze">🤧 Sneeze</button><button value="hiccup">😵 Hiccup</button>
+          <button value="panic">🚨 Panic</button><button value="party">🎉 Party</button><button value="sleep">😴 Sleep</button><button value="vanish">✨ Vanish</button>
+          <button value="sip">☕ Sip</button><button value="spill">💦 Spill</button><button value="clean">🧽 Clean up</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

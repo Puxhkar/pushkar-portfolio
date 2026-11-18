@@ -75,3 +75,16 @@ document.querySelectorAll('[data-count]').forEach((el) => {
 document.querySelectorAll('video').forEach((v) => {
   new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.2 }).observe(v);
 });
+
+// ------------------------------------------------------------------ the mascot (WebGL); the page works fine without it
+// loaded as a separate chunk so the text paints first; three.js arrives a moment later
+let mascot = null;
+window.__site = { lenis, mascot, ScrollTrigger };
+const startMascot = () => import('./mascot/index.js').then(({ createMascotLayer }) => { mascot = window.__site.mascot = createMascotLayer(); })
+  .catch((err) => { console.warn('Mascot disabled:', err); document.documentElement.classList.add('no-mascot'); });
+if (document.createElement('canvas').getContext('webgl2')) {
+  // wait for the page itself to finish loading, then wake him up when the browser is idle
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(startMascot, { timeout: 1200 }) : setTimeout(startMascot, 200));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+} else document.documentElement.classList.add('no-mascot');
+addEventListener('load', () => { ScrollTrigger.refresh(); mascot?.measure(); });
