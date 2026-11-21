@@ -264,6 +264,15 @@ h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 
+/* sound toggle (bottom-right) */
+.mute { position: fixed; right: 16px; bottom: 16px; z-index: 41; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.mute:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.mute svg { width: 22px; height: 22px; }
+.mute[data-state="on"] .off, .mute[data-state="off"] .on { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.no-mascot .mute { display: none; }
+.no-mascot [data-ask] { display: none; }
+
 /* ☕ coffee: flying drops (fixed layer) and the stains they leave (inside each section, under the text) */
 .sec > .wrap, .sec > .marquee { position: relative; z-index: 1; }
 .spill-layer { position: fixed; inset: 0; z-index: 33; pointer-events: none; overflow: hidden; }

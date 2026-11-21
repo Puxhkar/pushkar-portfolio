@@ -26,6 +26,7 @@
     <nav class="head__nav" aria-label="Main">
       <a href="#work" data-scroll>Work</a>
       <a href="#about" data-scroll>About</a>
+      <a href="#chat" data-ask>Ask me <span aria-hidden="true">💬</span></a>
       <a class="pill" href="#contact" data-scroll>Get in touch <span aria-hidden="true">↓</span></a>
     </nav>
   </header>
@@ -233,6 +234,21 @@
   <div class="mascot-bubble" role="dialog" aria-label="Mini Pushkar">
     <div class="mascot-bubble__body">
       <p class="mascot-bubble__text" aria-live="polite"></p>
+      <div class="mascot-chat" hidden>
+        <p class="mascot-chat__q" hidden></p>
+        <div class="mascot-chat__chips"></div>
+        <form autocomplete="off">
+          <label class="sr-only" for="mp-ask">Ask Mini Pushkar a question</label>
+          <input id="mp-ask" name="q" maxlength="400" placeholder="Ask about my work…" enterkeyhint="send" />
+          <button type="submit" aria-label="Send">↵</button>
+        </form>
+        <div class="mascot-chat__foot">
+          <button type="button" data-voice aria-pressed="false">🔈 Voice off</button>
+          <button type="button" data-tricks>🎭 Tricks</button>
+          <button type="button" data-close aria-label="Close chat">✕ Close</button>
+        </div>
+        <p class="mascot-chat__note">AI answers (Claude) — may be imperfect. Email me for anything important.</p>
+      </div>
       <div class="mascot-menu" hidden>
         <p>Pick a trick</p>
         <div>
@@ -240,10 +256,15 @@
           <button value="peace">✌️ Peace</button><button value="ears">🙉 Ears</button><button value="sneeze">🤧 Sneeze</button><button value="hiccup">😵 Hiccup</button>
           <button value="panic">🚨 Panic</button><button value="party">🎉 Party</button><button value="sleep">😴 Sleep</button><button value="vanish">✨ Vanish</button>
           <button value="sip">☕ Sip</button><button value="spill">💦 Spill</button><button value="clean">🧽 Clean up</button>
+          <button value="chat" class="wide">💬 Ask me something</button>
         </div>
       </div>
+      <button class="mascot-ask" type="button">💬 Ask me anything</button>
     </div>
   </div>
+  <button class="mute" type="button" aria-pressed="false" aria-label="Turn sound off" data-state="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
 
   <script type="module" src="/src/main.js"></script>
 </body>
