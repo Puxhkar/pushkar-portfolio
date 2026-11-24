@@ -12,7 +12,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,95..125,400..900;1,95..100,300..400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,95..125,400..900;1,95..100,300..400&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,95..125,400..900;1,95..100,300..400&family=JetBrains+Mono:wght@500;700&display=swap" /></noscript>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -86,10 +87,10 @@
         <div class="media" data-mascot-gesture="thumbs">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>pushkar.estate</span></div>
-            <video src="/media/estate.mp4" poster="/media/estate-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Driving the Porsche through the estate gate"></video>
+            <video width="1120" height="700" src="/media/estate.mp4" poster="/media/estate-poster.webp" muted loop playsinline preload="none" aria-label="Driving the Porsche through the estate gate"></video>
           </figure>
           <figure class="frame frame--card" data-parallax="-0.12">
-            <img src="/media/estate-lane.webp" alt="The Porsche on the estate lane at night, with the speedometer showing 103 km/h" loading="lazy" />
+            <img src="/media/estate-lane.webp" width="900" height="562" alt="The Porsche on the estate lane at night, with the speedometer showing 103 km/h" loading="lazy" />
             <figcaption>W A S D · Shift for boost</figcaption>
           </figure>
         </div>
@@ -146,10 +147,10 @@
         <div class="media" data-mascot-gesture="think">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>splitr-ecru.vercel.app</span></div>
-            <img src="/media/splitr-desktop.webp" alt="Splitr.AI landing page: Split expenses. Keep the friendship." loading="lazy" />
+            <img src="/media/splitr-desktop.webp" srcset="/media/splitr-desktop-800.webp 800w, /media/splitr-desktop.webp 1600w" sizes="(max-width: 1000px) 92vw, 1000px" width="1600" height="1000" alt="Splitr.AI landing page: Split expenses. Keep the friendship." loading="lazy" />
           </figure>
           <figure class="frame frame--phone" data-parallax="-0.18">
-            <img src="/media/splitr-mobile.webp" alt="Splitr.AI on a phone" loading="lazy" />
+            <img src="/media/splitr-mobile.webp" width="508" height="1100" alt="Splitr.AI on a phone" loading="lazy" />
           </figure>
         </div>
       </div>
@@ -168,10 +169,10 @@
         <div class="media" data-mascot-gesture="cheer">
           <figure class="frame frame--browser" data-parallax>
             <div class="frame__bar"><i></i><i></i><i></i><span>codebox2-0-seven.vercel.app</span></div>
-            <img src="/media/codebox-desktop.webp" alt="StudentCodeBox: Start your coding adventure, pixel-art hero" loading="lazy" />
+            <img src="/media/codebox-desktop.webp" srcset="/media/codebox-desktop-800.webp 800w, /media/codebox-desktop.webp 1600w" sizes="(max-width: 1000px) 92vw, 1000px" width="1600" height="1000" alt="StudentCodeBox: Start your coding adventure, pixel-art hero" loading="lazy" />
           </figure>
           <figure class="frame frame--phone" data-parallax="-0.18">
-            <img src="/media/codebox-mobile.webp" alt="StudentCodeBox on a phone" loading="lazy" />
+            <img src="/media/codebox-mobile.webp" width="508" height="1100" alt="StudentCodeBox on a phone" loading="lazy" />
           </figure>
         </div>
       </div>
