@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Dev tool: renders Mini Pushkar's running cycle into a sprite sheet for the loading screen.
+     Open via the dev server (tools/sprite.mjs drives it) — it sets window.__sprite to a PNG data URL. -->
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>:root { --ink: #0d0d0f; --red: #e3131b; --paper: #f8f4ee; } body { margin: 0; background: #888; } canvas { image-rendering: pixelated; }</style>
+</head>
+<body>
+  <canvas id="gl" width="162" height="162"></canvas>
+  <canvas id="sheet"></canvas>
+  <script type="module">
+    import * as THREE from 'three';
+    import { buildMascot } from '/src/mascot/build.js';
+    import { createDitherRenderer } from '/src/mascot/dither.js';
+
+    // the loader shows him driving in: the little GT3 RS, racing helmet on, coffee held high
+    const FW = 162, FH = 162, FRAMES = 8;
+    const gl = document.getElementById('gl'); gl.width = FW; gl.height = FH;
+    const dr = createDitherRenderer(gl); dr.setSize(FW, FH, 1); dr.renderer.setPixelRatio(1); dr.renderer.setSize(FW, FH, false);
+    const scene = new THREE.Scene();
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-0.55, 0.8, 1); scene.add(key);
+    const cam = new THREE.OrthographicCamera(-2.7, 2.7, 1.65, -3.75, -50, 50); cam.position.z = 10;   // 5.4 × 5.4 units → 162 × 162 px
+    const rig = buildMascot(); scene.add(rig.root);
+    rig.root.rotation.y = -0.42;                                   // three-quarter view, driving to the right
+    const show = (map, k) => { for (const [n, m] of Object.entries(map)) m.visible = n === k; };
+    show(rig.mouths, 'grin'); rig.eyes.forEach((e) => show(e.states, 'happy')); rig.cheeks.forEach((c) => { c.visible = true; });
+    rig.items.helmet.visible = true; rig.hairTufts.forEach((t) => { t.visible = false; });
+    rig.car.visible = true; rig.hips.visible = false; rig.legs.forEach((L) => { L.hip.visible = false; });
+    const A = rig.arms;
+    A.L.shoulder.rotation.set(-1.3, 0, -0.42); A.L.elbow.rotation.set(0, 0, 0.55);           // steering hand
+    A.R.shoulder.rotation.set(-0.35, 0, 2.1); A.R.elbow.rotation.set(0, 0, 0.45);            // coffee held up high
+    for (const arm of [A.L, A.R]) arm.fingers.forEach((f) => { f.rotation.x = 1.9; });
+    rig.cup.scale.set(1.5, 1.5, 1.5);
+
+    const sheet = document.getElementById('sheet'); sheet.width = FW * FRAMES; sheet.height = FH;
+    const ctx = sheet.getContext('2d');
+    const q = new THREE.Quaternion(), qt = new THREE.Quaternion(), e = new THREE.Euler();
+    for (let i = 0; i < FRAMES; i++) {
+      const p = (i / FRAMES) * Math.PI * 2;
+      rig.carWheels.forEach((w) => { w.rotation.z = -(i / FRAMES) * (Math.PI * 2 / 5); });   // 5-spoke hubs: one spoke per loop = seamless
+      rig.car.position.y = -2.35 + Math.abs(Math.sin(p * 2)) * 0.035;
+      rig.body.position.y = Math.abs(Math.sin(p * 2 + 0.6)) * 0.05;
+      rig.neck.rotation.set(0.04, 0.2, Math.sin(p) * 0.05);
+      rig.root.updateMatrixWorld(true);
+      rig.cup.parent.getWorldQuaternion(q); qt.setFromEuler(e.set(0.32, 0.42, Math.sin(p * 2) * 0.1));
+      rig.cup.quaternion.copy(q.invert().multiply(qt));
+      dr.render(scene, cam);
+      ctx.drawImage(gl, i * FW, 0);
+    }
+    window.__sprite = sheet.toDataURL('image/png');
+  </script>
+</body>
+</html>
