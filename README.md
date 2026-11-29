@@ -1,5 +1,7 @@
 # Pushkar Gupta — portfolio
 
+**Live: https://pushkar-gupta.vercel.app**
+
 A scroll-driven portfolio with a live 3D mascot ("Mini Pushkar") that walks between sections,
 changes outfit for each project, talks in speech bubbles and reacts when you poke, pet or throw him.
 
