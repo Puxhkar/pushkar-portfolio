@@ -6,6 +6,7 @@ import { createBrain } from './brain.js';
 import { createDitherRenderer } from './dither.js';
 import { createSound } from './sound.js';
 import { createCoffee } from './coffee.js';
+import { createSlap } from './slap.js';
 import { offlineAnswer, SUGGESTIONS } from './knowledge.js';
 
 // =====================================================================================================
@@ -29,7 +30,7 @@ export function createMascotLayer({ loader = false } = {}) {
   const text = bubble.querySelector('.mascot-bubble__text');
   const menu = bubble.querySelector('.mascot-menu');
   const chat = bubble.querySelector('.mascot-chat');
-  const askBtn = bubble.querySelector('.mascot-ask');
+  const askBtn = bubble.querySelector('.mascot-actions');
   const muteBtn = document.querySelector('.mute');
 
   // ------------------------------------------------------------------ three.js scene in screen pixels (y down → negative world y)
@@ -124,6 +125,11 @@ export function createMascotLayer({ loader = false } = {}) {
   // ------------------------------------------------------------------ ☕ the coffee mug (see coffee.js)
   let cupSide = 1;
   const coffee = createCoffee({ rig, brain, sound, say: (t, o) => say(t, o), canTalk: () => !chatOpen && !landing, sideNow: () => cupSide });
+  // ------------------------------------------------------------------ 👋 slap mode (see slap.js)
+  const slap = createSlap({ brain, sound, say: (t, o) => say(t, o), coffee, head: () => ({ x: pos.x + off.x, y: pos.y + off.y, r: pos.r }), shakeEl: canvas.parentElement });
+  function enterSlap() { if (chatOpen) closeChat(); if (!menu.hidden) closeMenu(); slap.enter(); }
+  document.querySelectorAll('[data-slap]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); enterSlap(); }));
+
   function cupToOuterHand(placeX = pos.x) {
     const want = placeX > W / 2 ? 1 : -1;            // the hand on the screen-edge side keeps the other one free for gestures
     if (want !== cupSide) { rig.arms[want > 0 ? 'R' : 'L'].hand.add(rig.cup); cupSide = want; brain.holdCup(want); }
@@ -192,6 +198,7 @@ export function createMascotLayer({ loader = false } = {}) {
   });
   hit.addEventListener('pointerdown', (e) => {
     if (e.button) return; brain.wake(); askMotion();
+    if (slap.active) { e.preventDefault(); slap.hit(e.clientX, e.clientY); dirty = true; return; }    // slap mode: every click is a slap
     Object.assign(drag, { on: true, held: false, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, spin: 0, lastA: 0, touch: e.pointerType !== 'mouse' });
     hit.setPointerCapture(e.pointerId);
     if (drag.touch) drag.hold = setTimeout(() => { if (drag.on && !drag.held) grab(); }, 320);    // tap and hold to pick him up
@@ -220,7 +227,7 @@ export function createMascotLayer({ loader = false } = {}) {
   };
   hit.addEventListener('pointerup', release); hit.addEventListener('pointercancel', release);
   hit.addEventListener('contextmenu', (e) => { e.preventDefault(); openMenu(); });
-  hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); brain.wake(); openChat(); } });
+  hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); brain.wake(); if (slap.active) slap.hit(pos.x + (Math.random() < 0.5 ? -1 : 1), pos.y); else openChat(); } });
 
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { brain.follow({ x: e.clientX, y: e.clientY }); dirty = true; } });
   document.documentElement.addEventListener('pointerleave', () => brain.follow(null));
@@ -261,6 +268,7 @@ export function createMascotLayer({ loader = false } = {}) {
     party: () => { brain.wear('party'); sound.pop(); play('cheer'); say('It\'s a party now 🎉', { temp: true }); },
     vanish: () => vanish(),
     chat: () => openChat(),
+    slap: () => enterSlap(),
   };
   function openMenu() {
     typing?.kill(); show(); text.hidden = true; chat.hidden = true; menu.hidden = false; askBtn.hidden = true;
@@ -279,18 +287,20 @@ export function createMascotLayer({ loader = false } = {}) {
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
   chat.querySelector('[data-close]').addEventListener('click', closeChat);
   chat.querySelector('[data-tricks]').addEventListener('click', openMenu);
-  askBtn.addEventListener('click', openChat);
+  askBtn.querySelector('.mascot-ask').addEventListener('click', openChat);
+  askBtn.querySelector('.mascot-slap').addEventListener('click', enterSlap);
   document.querySelectorAll('[data-ask]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openChat(); }));
   const setVoice = (on) => { voiceOn = on; store.set('mp-voice', on ? '1' : '0'); voiceBtn.setAttribute('aria-pressed', on); voiceBtn.textContent = on ? '🔊 Voice on' : '🔈 Voice off'; if (!on) speechSynthesis?.cancel?.(); };
   setVoice(voiceOn && 'speechSynthesis' in window);
   if (!('speechSynthesis' in window)) voiceBtn.hidden = true;
   voiceBtn.addEventListener('click', () => setVoice(!voiceOn));
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!menu.hidden) closeMenu(); else if (chatOpen) closeChat(); }
+    if (e.key === 'Escape') { if (slap.active) slap.exit(); else if (!menu.hidden) closeMenu(); else if (chatOpen) closeChat(); }
     if (e.key === '/' && !chatOpen && !/input|textarea/i.test(document.activeElement?.tagName)) { e.preventDefault(); openChat(); }
   });
 
   function openChat() {
+    if (slap.active) slap.exit();
     if (chatOpen) { input.focus({ preventScroll: true }); return; }
     chatOpen = true; autoHide?.kill(); tempTimer?.kill(); qLine.hidden = !history.length;
     show(); bubble.classList.add('is-chat'); menu.hidden = true; text.hidden = false; chat.hidden = false; askBtn.hidden = true;
@@ -388,7 +398,7 @@ export function createMascotLayer({ loader = false } = {}) {
 
   // ------------------------------------------------------------------ render only when something changes
   let dirty = true, lastSig = '';
-  const sigObjs = [rig.root, rig.body, rig.neck, rig.torso, rig.car, rig.cup, rig.coffee, ...rig.steam, ...Object.values(rig.arms).flatMap((a) => [a.shoulder, a.elbow, a.wrist, a.thumb, ...a.fingers]), ...rig.eyes.map((e) => e.g), ...rig.legs.flatMap((l) => [l.hip, l.knee]), ...Object.values(rig.items)];
+  const sigObjs = [rig.root, rig.body, rig.neck, rig.torso, rig.car, rig.cup, rig.coffee, ...rig.steam, ...rig.puffs, rig.bump, rig.plaster, rig.stars, ...Object.values(rig.arms).flatMap((a) => [a.shoulder, a.elbow, a.wrist, a.thumb, ...a.fingers]), ...rig.eyes.map((e) => e.g), ...rig.legs.flatMap((l) => [l.hip, l.knee]), ...Object.values(rig.items)];
   function signature() {
     let s = '';
     for (const o of sigObjs) s += `${o.position.x.toFixed(3)},${o.position.y.toFixed(3)},${o.rotation.x.toFixed(3)},${o.rotation.y.toFixed(3)},${o.rotation.z.toFixed(3)},${o.scale.x.toFixed(3)},${o.scale.y.toFixed(3)},${+o.visible};`;
@@ -447,6 +457,7 @@ export function createMascotLayer({ loader = false } = {}) {
     if (!landing) coffee.update(dt, { X, hop, ride: riding, dir: p.dir, scrollV, hopRise: prevHop < 0.4 && hop >= 0.4, rideStart: riding && !prevRide,
       idle: !brain.gestureName && !drag.on && !chatOpen && !riding && hop < 0.05 && !brain.state.thinkHold && !brain.state.sleeping });
     prevHop = hop; prevRide = riding;
+    slap.update(dt);
 
     // draw only if the picture changed (idle Mini Pushkar costs nothing)
     const sig = signature(); frames++;
@@ -475,6 +486,7 @@ export function createMascotLayer({ loader = false } = {}) {
   window.pushkar = Object.fromEntries(Object.entries(TRICKS).map(([k, f]) => [k, () => { f(); return `✨ ${k}`; }]));
   window.pushkar.ask = (q) => { openChat(); ask(q); return '💬 asking…'; };
   window.pushkar._pose = (sh, el, wr = [0, 0], ex = 0, neck = [0, 0, 0], hand = 'fist') => { brain.debugPose({ sh, el, ex, wr, hand }, cupSide, 30, neck); return 'ok'; };
+  window.pushkar.slapStats = () => slap.stats;
   window.pushkar.stats = () => ({ frames, rendered, idleSkipped: frames - rendered, coffee: +coffee.level.toFixed(2), stains: coffee.stains });
   console.log('%cHey, fellow dev 👋  Try pushkar.wave(), pushkar.ask("what do you build?") — or type pushkar. to see everything.', 'font: 600 14px/1.6 system-ui, sans-serif; color: #e3131b');
 

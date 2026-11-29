@@ -74,6 +74,26 @@ export function createSound() {
         u.pitch = 1.6; u.rate = 1.15; u.volume = 0.9; speechSynthesis.speak(u);
       } else { tone({ type: 'triangle', f0: 560, f1: 540, dur: 0.13, gain: 0.2 }); tone({ type: 'triangle', f0: 420, f1: 380, dur: 0.22, gain: 0.2, delay: 0.16 }); }
     },
+    // 👋 slap: a sharp crack + a meaty thud; ouch: his little voice (not every time)
+    slap(power = 1) {
+      if (!ok()) return;
+      const t = ctx.currentTime, src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noise; hp.type = 'highpass'; hp.frequency.value = 1400;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55 * power, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      src.connect(hp).connect(g).connect(master); src.start(t, Math.random()); src.stop(t + 0.12);
+      tone({ type: 'sine', f0: 190, f1: 55, dur: 0.16, gain: 0.45 * power });
+      tone({ type: 'square', f0: 2600, f1: 1200, dur: 0.025, gain: 0.06 });
+    },
+    ouch() {
+      if (!ok()) return;
+      const lines = ['Ow!', 'Ouch!', 'Hey!', 'Not the face!', 'Okay, okay!', 'Ow, my coffee!'];
+      if ('speechSynthesis' in window && speechSynthesis.getVoices().length) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(lines[Math.floor(Math.random() * lines.length)]);
+        const v = speechSynthesis.getVoices(); u.voice = v.find((x) => /en-IN/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null;
+        u.pitch = 1.7; u.rate = 1.2; speechSynthesis.speak(u);
+      } else tone({ type: 'triangle', f0: 700, f1: 380, dur: 0.22, gain: 0.2 });
+    },
     // engine for the little Porsche ride: rpm 0..1
     engine(on, rpm = 0) {
       if (!ok()) { if (engine) { engine.g.gain.value = 0; } return; }

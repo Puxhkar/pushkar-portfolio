@@ -56,6 +56,8 @@ export function createBrain(rig) {
     walk: 0, lean: 0, held: false, spin: 0, dance: 0, panic: 0, hiccupAt: 0, flyUntil: 0, wearing: new Set(), pops: [],
     reaction: null, reactionUntil: 0, riding: false, thinkHold: false, calm: 1, cupSide: 1,
   };
+  // slap physics: a springy head jolt, swelling per side (0..1), bump, plaster, dizzy-star combos
+  const SL = { jolt: [0, 0, 0], v: [0, 0, 0], swell: [0, 0], last: -99, hits: [], count: 0, plaster: false };
 
   // hats flatten the tufts on top of his head (otherwise they poke through)
   const HATS = new Set(['helmet', 'gradcap', 'party']);
@@ -99,6 +101,17 @@ export function createBrain(rig) {
     walking(v, lean) { st.walk = v; st.lean = lean; },
     ride(on) { if (st.riding !== on) { st.riding = on; rig.hips.visible = !on; rig.legs.forEach((L) => { L.hip.visible = !on; }); } },
     holdCup(side) { st.cupSide = side; },
+    // side: which side of his face (on screen) got hit: -1 left, +1 right
+    slap(side, power = 1) {
+      const t = now(), i = side < 0 ? 0 : 1;
+      SL.v[1] += -side * 10 * power; SL.v[2] += side * 7 * power; SL.v[0] += -3.5 * power;
+      SL.swell[i] = Math.min(1, SL.swell[i] + 0.1 * power); SL.swell[1 - i] = Math.min(1, SL.swell[1 - i] + 0.02);
+      SL.last = t; SL.count++; SL.hits = SL.hits.filter((h) => t - h < 2.2); SL.hits.push(t);
+      if (SL.swell[0] + SL.swell[1] > 1.2) SL.plaster = true;
+      st.gesture = null; st.sleeping = false; st.lastInput = t; st.held = false;
+      api.face(SL.hits.length >= 4 ? { eyes: 'dizzy', mouth: 'wobble', brows: [0.15, 0.15] } : { eyes: 'squint', mouth: Math.random() < 0.5 ? 'o' : 'wobble', brows: [-0.12, -0.12] }, 650);
+    },
+    get slapState() { return SL; },
     debugPose(arm, side = st.cupSide, time = 30, neck = [0, 0, 0]) { st.gesture = { arm, face: {}, neck, beats: [], time }; st.gName = 'debug'; st.gStart = now(); st.side = side; },
     thinking(on) { st.thinkHold = on; if (on) { st.side = st.side || 1; st.sleeping = false; } },
     spin(v) { st.spin = v; },
@@ -158,7 +171,8 @@ export function createBrain(rig) {
     }
 
     // ---------- face
-    const face = st.faceTmp && st.faceUntil > t ? st.faceTmp : g?.face ? { ...FACES.idle, ...g.face } : st.thinkHold ? { ...FACES.idle, ...GESTURES.think.face } : st.riding ? FACES.riding : st.sleeping ? { eyes: 'closed', mouth: 'flat' } : FACES.idle;
+    const swollen = SL.swell[0] + SL.swell[1] > 1;
+    const face = st.faceTmp && st.faceUntil > t ? st.faceTmp : swollen && !g ? { eyes: 'open', mouth: 'wobble', brows: [0.1, 0.1] } : g?.face ? { ...FACES.idle, ...g.face } : st.thinkHold ? { ...FACES.idle, ...GESTURES.think.face } : st.riding ? FACES.riding : st.sleeping ? { eyes: 'closed', mouth: 'flat' } : FACES.idle;
     if (st.faceTmp && st.faceUntil <= t) st.faceTmp = null;
     let mouth = face.mouth || 'smile';
     if (st.talkUntil > t && !st.sleeping) mouth = Math.sin(t * 22) > 0 ? 'laugh' : 'o';
@@ -169,14 +183,14 @@ export function createBrain(rig) {
     const eyeState = face.eyes || 'open';
     for (const e of rig.eyes) {
       for (const [k, m] of Object.entries(e.states)) m.visible = k === eyeState;
-      if (eyeState === 'open') e.open.scale.y = st.blinking > 0 ? 0.12 : (st.panic > t ? 1.5 : 1.18);
+      if (eyeState === 'open') e.open.scale.y = st.blinking > 0 ? 0.12 : (st.panic > t ? 1.5 : 1.18) * (1 - SL.swell[e === rig.eyes[0] ? 0 : 1] * 0.6);
       if (eyeState === 'dizzy') e.states.dizzy.rotation.z = t * 8 * (e === rig.eyes[0] ? 1 : -1);
     }
     const bt = face.brows || [0, 0];
     S.brows[0] = damp(S.brows[0], bt[0], 12, dt); S.brows[1] = damp(S.brows[1], bt[1], 12, dt);
     rig.brows.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = 0.33 + Math.abs(S.brows[i]) * 0.3 * Math.sign(S.brows[i]) + (st.sleeping ? -0.03 : 0); b.rotation.z = Math.PI / 2 + S.brows[i] * 2.2 * s * -1; });
     const blush = face.eyes === 'happy' || st.held || st.reaction === 'poke' && st.reactionUntil > t;
-    rig.cheeks.forEach((c) => { c.visible = blush; });
+    rig.cheeks.forEach((c, i) => { const w = SL.swell[i]; c.visible = blush || w > 0.08; c.scale.set(1.2 * (1 + w * 1.8), 0.7 * (1 + w * 1.6), 0.3); });
 
     // ---------- gaze & neck: look at a target (pointer, a highlighted element, or forward)
     let gx = 0, gy = 0;
@@ -202,9 +216,20 @@ export function createBrain(rig) {
     if (st.reaction && st.reactionUntil < t) st.reaction = null;
     rig.neck.rotation.set(S.neck[0], S.neck[1], S.neck[2]);
     S.duck = damp(S.duck, (g?.duck || 0) * env, 10, dt); rig.neck.position.y = -0.78 - S.duck;     // ducks his head down to the mug
+    // ---------- slap: springy jolt, swelling, bump, plaster, stars
+    for (let i = 0; i < 3; i++) { SL.v[i] += (-SL.jolt[i] * 140 - SL.v[i] * 11) * dt; SL.jolt[i] += SL.v[i] * dt; if (Math.abs(SL.jolt[i]) < 1e-4 && Math.abs(SL.v[i]) < 1e-3) { SL.jolt[i] = 0; SL.v[i] = 0; } }
+    rig.neck.rotation.x += SL.jolt[0]; rig.neck.rotation.y += SL.jolt[1]; rig.neck.rotation.z += SL.jolt[2];
+    if (t - SL.last > 2.5) for (let i = 0; i < 2; i++) SL.swell[i] = Math.max(0, SL.swell[i] - 0.03 * dt);     // heals over ~30 s
+    if (SL.swell[0] + SL.swell[1] < 0.05) SL.plaster = false;
+    rig.puffs.forEach((p, i) => { const w = SL.swell[i]; p.visible = w > 0.02; p.scale.set(0.12 + w * 0.42, 0.1 + w * 0.36, 0.1 + w * 0.32); p.position.x = (i ? 1 : -1) * (0.62 + w * 0.12); });
+    const sw = (SL.swell[0] + SL.swell[1]) / 2;
+    rig.bump.visible = sw > 0.45; rig.bump.scale.set(Math.min(0.11, (sw - 0.45) * 0.3 + 0.04), Math.min(0.09, (sw - 0.45) * 0.25 + 0.035), 0.05);
+    rig.plaster.visible = SL.plaster;
+    const dizzy = SL.hits.filter((h) => t - h < 2.2).length >= 3 || t - SL.last < 1.2 && SL.hits.length >= 3;
+    rig.stars.visible = dizzy; if (dizzy) rig.stars.rotation.y = t * 5;
 
     // ---------- whole body: breathing, walking lean, hops, dancing, being held
-    const busy = g || st.held || st.riding || st.thinkHold || st.talkUntil > t || st.dance > t || st.walk > 0.01 || idleFor < 6;
+    const busy = g || t - SL.last < 3 || st.held || st.riding || st.thinkHold || st.talkUntil > t || st.dance > t || st.walk > 0.01 || idleFor < 6;
     st.calm = damp(st.calm, busy ? 1 : 0, 1.5, dt); if (st.calm < 0.02) st.calm = 0;
     const breathe = Math.sin(t * 2.1) * 0.012 * st.calm;
     let bx = 0, by = breathe * 2, rz = -st.lean * 0.25, sq = 1;
@@ -216,7 +241,7 @@ export function createBrain(rig) {
     if (st.held) rz = st.spin;
     S.bodyPos[0] = damp(S.bodyPos[0], bx, 10, dt); S.bodyPos[1] = damp(S.bodyPos[1], by, 14, dt);
     S.body[2] = damp(S.body[2], rz, st.held ? 20 : 8, dt); S.squash = damp(S.squash, sq, 20, dt);
-    rig.body.position.set(S.bodyPos[0], S.bodyPos[1], 0); rig.body.rotation.z = S.body[2];
+    rig.body.position.set(S.bodyPos[0] + SL.jolt[1] * 0.06, S.bodyPos[1], 0); rig.body.rotation.z = S.body[2];
     // legs: stride while walking/hopping, kick while held, bounce while dancing
     rig.legs.forEach((L, i) => {
       const ph = i ? Math.PI : 0;

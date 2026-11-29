@@ -60,3 +60,11 @@ export function offlineAnswer(q) {
 }
 
 export const SUGGESTIONS = ['What did you build at MindreaderBio?', 'Are you open to internships?', 'What\'s your tech stack?', 'Tell me about Kavach'];
+
+// skills that fly out when you slap him (Simple Icons slugs) — in the order they pop out
+export const SKILLS = [
+  ['HTML', 'siHtml5'], ['CSS', 'siCss'], ['JavaScript', 'siJavascript'], ['TypeScript', 'siTypescript'], ['Python', 'siPython'],
+  ['React', 'siReact'], ['Next.js', 'siNextdotjs'], ['Tailwind', 'siTailwindcss'], ['Node.js', 'siNodedotjs'], ['Express', 'siExpress'],
+  ['PostgreSQL', 'siPostgresql'], ['Prisma', 'siPrisma'], ['MySQL', 'siMysql'], ['MongoDB', 'siMongodb'], ['three.js', 'siThreedotjs'],
+  ['Blender', 'siBlender'], ['GSAP', 'siGsap'], ['Git', 'siGit'], ['Vercel', 'siVercel'], ['Clerk', 'siClerk'], ['Gemini API', 'siGooglegemini'],
+];

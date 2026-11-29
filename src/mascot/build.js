@@ -70,6 +70,16 @@ export function buildMascot() {
   const brows = [-1, 1].map((s) => { const b = capsule(0.04, 0.2, M.hair); b.rotation.z = Math.PI / 2; b.position.set(s * 0.34, 0.33, 0.86); face.add(b); return b; });
   const cheeks = [-1, 1].map((s) => { const c = sphere(0.1, M.cheek, 12); c.scale.set(1.2, 0.7, 0.3); c.position.set(s * 0.58, -0.2, 0.74); c.visible = false; face.add(c); return c; });
 
+  // slap damage (hidden until he gets slapped): swollen cheek puffs, a forehead bump, a plaster, dizzy stars
+  const puffs = [-1, 1].map((s) => { const p = sphere(1, M.skin, 24); p.position.set(s * 0.6, -0.24, 0.5); p.scale.setScalar(0.01); p.visible = false; face.add(p); return p; });
+  const bump = sphere(1, M.cheek, 16); bump.position.set(0.28, 0.56, 0.78); bump.scale.setScalar(0.01); bump.visible = false; face.add(bump);
+  const plaster = group('plaster'); plaster.position.set(-0.36, 0.5, 0.86); plaster.rotation.set(-0.35, -0.3, 0.5); plaster.visible = false; face.add(plaster);
+  for (const r of [0.6, -0.6]) { const strip = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.13, 0.03), M.white); strip.rotation.z = r; plaster.add(strip);
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.035), M.cheek); pad.rotation.z = r; plaster.add(pad); }
+  const starShape = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 2, r = i % 2 ? 0.07 : 0.16; i ? starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r) : starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  const stars = group('stars'); stars.position.set(0, 1.18, 0); stars.visible = false; head.add(stars);
+  for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.ShapeGeometry(starShape), M.white); const a = (i / 4) * Math.PI * 2; st.position.set(Math.cos(a) * 0.95, 0, Math.sin(a) * 0.5); stars.add(st); }
+
   const mouth = group('mouth'); mouth.position.set(0, -0.36, 0.88); face.add(mouth);
   const smile = torusArc(0.17, 0.035, Math.PI, M.ink); smile.rotation.z = Math.PI; mouth.add(smile);
   const laugh = group('laugh');
@@ -214,5 +224,5 @@ export function buildMascot() {
   arms.R.hand.add(cup);
 
   root.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
-  return { root, body, neck, head, hair, hairTufts, legs, hips, car, carWheels, cup, coffee, steam, face, eyes, brows, cheeks, mouth, mouths, torso, arms, items, badge };
+  return { root, body, neck, head, hair, hairTufts, legs, hips, car, carWheels, cup, coffee, steam, puffs, bump, plaster, stars, face, eyes, brows, cheeks, mouth, mouths, torso, arms, items, badge };
 }
