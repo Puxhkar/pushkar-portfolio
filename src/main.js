@@ -19,6 +19,9 @@ if (lenis) {
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+// the header turns solid once you've scrolled (see .scrolled in style.css)
+const markScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 30);
+addEventListener('scroll', markScrolled, { passive: true }); markScrolled();
 document.querySelectorAll('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href'); if (!id?.startsWith('#')) return;
   const el = id === '#top' ? document.body : document.querySelector(id); if (!el) return;
