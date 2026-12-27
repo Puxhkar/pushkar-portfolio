@@ -9,7 +9,7 @@
 const STT_URL = 'https://api.vachana.ai/stt/v3';
 const TTS_URL = 'https://api.vachana.ai/api/v1/tts/inference';
 export const TTS_RATE = 22050;
-const VOICE = process.env.GNANI_TTS_VOICE || 'Devansh';      // male voice for Spidy (others: Yashraj, Shubham, Avinash…)
+const VOICE = process.env.GNANI_TTS_VOICE || 'Devansh';      // male voice for Pushkar (others: Yashraj, Shubham, Avinash…)
 
 export const hasGnani = () => !!process.env.GNANI_API_KEY;
 const key = () => process.env.GNANI_API_KEY;

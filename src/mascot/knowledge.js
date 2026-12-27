@@ -52,11 +52,11 @@ const OFFLINE = [
   [/mess|college|qr/i, () => '*MessMatee* digitised my college mess — QR entry, live orders and automatic reports.'],
   [/skill|stack|tech|language|know/i, () => 'Mostly *TypeScript, React/Next.js, Node, PostgreSQL* and Python — plus three.js and Blender for the fun stuff.'],
   [/study|college|degree|education|cgpa|school|newton/i, () => 'B.E. in *AI & ML* at Newton School of Technology, Pune (2024–28), CGPA 7.8.'],
-  [/spidy|your name|who are you|what are you|are you (a )?(bot|ai|real)|yourself/i, () => 'I\'m *Spidy*, Pushkar\'s assistant — call me Spidy or Pushkar. He\'s an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
+  [/your name|who are you|what are you|are you (a )?(bot|ai|real)|yourself/i, () => 'I\'m *Pushkar* — well, the dotty version of him. I\'m an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
 ];
 // small talk first (so "hi" doesn't match "who"), then the topic rules above, then a search over every fact
 const SMALL_TALK = [
-  [/^\s*(hi|hii+|hello|hey|yo|namaste|hola|good (morning|afternoon|evening))\b[\s!.?]*$/i, () => 'Hey! I\'m *Spidy*, Pushkar\'s assistant. Ask me about his *projects*, *skills* or how to *hire* him!'],
+  [/^\s*(hi|hii+|hello|hey|yo|namaste|hola|good (morning|afternoon|evening))\b[\s!.?]*$/i, () => 'Hey! I\'m *Pushkar*. Ask me about my *projects*, *skills* or how to *hire* me!'],
   [/how are you|how('?s| is) it going|what'?s up|wassup/i, () => 'Running on coffee and good vibes ☕ — what would you like to know about Pushkar?'],
   [/thank|thanks|thx|awesome|great|cool|nice|love (it|this)/i, () => 'Happy to help! 🙌 Anything else about Pushkar\'s work?'],
   [/\b(bye|goodbye|see you|cya)\b/i, () => 'Bye! 👋 If you want to reach Pushkar, it\'s *' + PROFILE.email + '*.'],

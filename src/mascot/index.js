@@ -278,8 +278,8 @@ export function createMascotLayer({ loader = false } = {}) {
   function closeMenu() { menu.hidden = true; text.hidden = false; if (chatOpen) chat.hidden = false; else if (base) say(base); }
   menu.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; closeMenu(); TRICKS[b.value]?.(); });
 
-  // ------------------------------------------------------------------ "Ask Mini Pushkar" — chat with Claude, answers stream into the bubble
-  // one compact bar: hold the mic (or ⌘) to talk, or type — answers appear above it and Spidy says them out loud
+  // ------------------------------------------------------------------ "Ask Mini Pushkar" — chat, answers stream into the bubble
+  // one compact bar: hold the mic (or ⌘) to talk, or type — answers appear above it and he says them out loud
   const input = chat.querySelector('input'), form = chat.querySelector('form'), bar = chat.querySelector('.mascot-bar');
   const qLine = chat.querySelector('.mascot-chat__q');
   text.before(qLine);                // show the visitor's question above the answer

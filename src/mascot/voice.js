@@ -1,5 +1,5 @@
 // =====================================================================================================
-// 🎙️ Spidy, the voice assistant (push-to-talk).
+// 🎙️ Pushkar, the voice assistant (push-to-talk).
 //   • On entering, the browser asks for the microphone straight away.
 //   • After he lands he checks your speakers: he plays three soft test tones and listens for them with the
 //     mic (a web page can't read the system volume, but it can hear whether its own sound comes out).
@@ -12,9 +12,9 @@ const store = { get: (k) => { try { return localStorage.getItem(k); } catch { re
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const INTRO = TOUCH
-  ? 'Hi! I\'m Spidy, Pushkar\'s assistant. You can call me Spidy, or Pushkar. To talk to me, hold the mic button while you speak, and let go when you\'re done. Ask me anything about his work!'
-  : 'Hi! I\'m Spidy, Pushkar\'s assistant. You can call me Spidy, or Pushkar. To talk to me, hold the Command key, or the mic button, while you speak, and let go when you\'re done. Ask me anything about his work!';
-const INTRO_BACK = 'Welcome back! It\'s Spidy. Hold the Command key, or the mic button, whenever you want to talk.';
+  ? 'Hi! I\'m Pushkar. To talk to me, hold the mic button while you speak, and let go when you\'re done. Ask me anything about his work!'
+  : 'Hi! I\'m Pushkar. To talk to me, hold the Command key, or the mic button, while you speak, and let go when you\'re done. Ask me anything about his work!';
+const INTRO_BACK = 'Welcome back! It\'s Pushkar. Hold the Command key, or the mic button, whenever you want to talk.';
 const WORKLET = `class MpRec extends AudioWorkletProcessor { process(inputs) { const ch = inputs[0] && inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; } } registerProcessor('mp-rec', MpRec);`;
 
 export function createVoice({ brain, sound, say, openChat, ask, ui, micEl }) {
@@ -64,9 +64,9 @@ export function createVoice({ brain, sound, say, openChat, ask, ui, micEl }) {
     ui.headphones(false);
     const back = +(store.get('mp-visits') || 1) > 1 && store.get('mp-intro-heard') === '1';
     brain.play('wave', -1);
-    say(back ? `Welcome back! It's *Spidy*. Hold *${keyLabel}* or 🎙 to talk.`
-      : TOUCH ? 'Hi! I\'m *Spidy*, Pushkar\'s assistant — call me *Spidy* or *Pushkar*. Hold 🎙 to talk to me.'
-      : `Hi! I'm *Spidy*, Pushkar's assistant — call me *Spidy* or *Pushkar*. Hold *${keyLabel}* or 🎙 to talk to me.`, { temp: true, ms: 12000 });
+    say(back ? `Welcome back! It's *Pushkar*. Hold *${keyLabel}* or 🎙 to talk.`
+      : TOUCH ? 'Hi! I\'m *Pushkar*. Hold 🎙 to talk to me.'
+      : `Hi! I'm *Pushkar*. Hold *${keyLabel}* or 🎙 to talk to me.`, { temp: true, ms: 12000 });
     speakOut(back ? INTRO_BACK : INTRO);
     store.set('mp-intro-heard', '1');
   }

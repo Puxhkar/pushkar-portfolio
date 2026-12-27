@@ -1,5 +1,5 @@
 // =====================================================================================================
-// Spidy's brain on Google Gemini (free tier). Streams the answer; the free tier is sometimes busy, so it
+// The mascot's brain on Google Gemini (free tier). Streams the answer; the free tier is sometimes busy, so it
 // tries a few fast models in turn and gives up on one that doesn't start answering within a few seconds.
 // The key (GEMINI_API_KEY) stays on the server.
 // =====================================================================================================

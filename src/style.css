@@ -305,7 +305,7 @@ html.slapping .mascot-hit { cursor: var(--slap-cursor), pointer; }
 .no-mascot .slap-cta, .no-mascot .mascot-slap { display: none; }
 
 
-/* 💬🎙️ the one place to talk to Spidy: [mic] [type here] [send], with a small ✕ to close */
+/* 💬🎙️ the one place to talk to Pushkar: [mic] [type here] [send], with a small ✕ to close */
 .mascot-bar { display: flex; align-items: center; gap: 6px; padding: 4px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; }
 .mascot-bar:focus-within { box-shadow: 0 0 0 3px var(--red); }
 .mascot-bar input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 8px 4px; font: 600 15px var(--display); color: var(--ink); background: transparent; }

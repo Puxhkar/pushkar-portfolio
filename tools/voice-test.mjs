@@ -27,7 +27,7 @@ await p.evaluate(() => { try { localStorage.removeItem('mp-voice-consent'); } ca
 await p.reload({ waitUntil: 'networkidle0' });
 await p.waitForFunction(() => !document.getElementById('boot'), { timeout: 20000 });
 // he asks for the mic on entry (auto-allowed here), then runs the speaker check; headless has no speakers → "volume off"
-await p.waitForFunction(() => { const h = document.querySelector('.mascot-hp'); return (h && !h.hidden) || /Spidy/.test(document.querySelector('.mascot-bubble__text')?.textContent || ''); }, { timeout: 25000 }).catch(() => logs.push('no volume prompt / intro'));
+await p.waitForFunction(() => { const h = document.querySelector('.mascot-hp'); return (h && !h.hidden) || /Pushkar/.test(document.querySelector('.mascot-bubble__text')?.textContent || ''); }, { timeout: 25000 }).catch(() => logs.push('no volume prompt / intro'));
 logs.push('state: ' + await p.evaluate(() => `bubble="${document.querySelector('.mascot-bubble__text')?.textContent}" hp=${!document.querySelector('.mascot-hp').hidden} consent=${localStorage.getItem('mp-voice-consent')}`));
 await sleep(500); await p.screenshot({ path: out + '_card.png' });
 if (await p.evaluate(() => !document.querySelector('.mascot-hp').hidden)) await p.click('.mascot-hp');
