@@ -52,11 +52,40 @@ const OFFLINE = [
   [/mess|college|qr/i, () => '*MessMatee* digitised my college mess — QR entry, live orders and automatic reports.'],
   [/skill|stack|tech|language|know/i, () => 'Mostly *TypeScript, React/Next.js, Node, PostgreSQL* and Python — plus three.js and Blender for the fun stuff.'],
   [/study|college|degree|education|cgpa|school|newton/i, () => 'B.E. in *AI & ML* at Newton School of Technology, Pune (2024–28), CGPA 7.8.'],
-  [/spidy|your name|who|about|yourself|you\b/i, () => 'I\'m *Spidy*, Pushkar\'s assistant — call me Spidy or Pushkar. He\'s an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
+  [/spidy|your name|who are you|what are you|are you (a )?(bot|ai|real)|yourself/i, () => 'I\'m *Spidy*, Pushkar\'s assistant — call me Spidy or Pushkar. He\'s an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
 ];
+// small talk first (so "hi" doesn't match "who"), then the topic rules above, then a search over every fact
+const SMALL_TALK = [
+  [/^\s*(hi|hii+|hello|hey|yo|namaste|hola|good (morning|afternoon|evening))\b[\s!.?]*$/i, () => 'Hey! I\'m *Spidy*, Pushkar\'s assistant. Ask me about his *projects*, *skills* or how to *hire* him!'],
+  [/how are you|how('?s| is) it going|what'?s up|wassup/i, () => 'Running on coffee and good vibes ☕ — what would you like to know about Pushkar?'],
+  [/thank|thanks|thx|awesome|great|cool|nice|love (it|this)/i, () => 'Happy to help! 🙌 Anything else about Pushkar\'s work?'],
+  [/\b(bye|goodbye|see you|cya)\b/i, () => 'Bye! 👋 If you want to reach Pushkar, it\'s *' + PROFILE.email + '*.'],
+];
+// generic questions, checked after the specific topics
+const GENERIC = [
+  [/who (is|'?s) pushkar|tell me about (pushkar|him)|introduce|summary|about pushkar/i, () => 'Pushkar is an *AI & ML engineering student* in Pune who builds full-stack products, *voice agents* and *3D web worlds* — and freelances for MindreaderBio.Tech.'],
+  [/(what|which).*(project|built|build|made|work)|your (work|projects)|portfolio/i, () => 'Highlights: *My Digital Home* (a drivable 3D estate), *Kavach* (tests voice agents), *Splitr.AI* (AI expense splitter) and *StudentCodeBox* (a coding platform). Ask about any of them!'],
+];
+const STOP = new Set('a an the is are was were be to of in on at for and or but with about me my you your he his him i do does did can could would should what which who whom how when where why tell know please this that it its from by as any some'.split(' '));
+const words = (t) => (t.toLowerCase().match(/[a-z0-9.+#]+/g) || []).map((w) => w.replace(/(ing|ed|es|s)$/, '')).filter((w) => w.length > 1 && !STOP.has(w));
+const INDEX = FACTS.map(([k, v]) => ({ k, v, kw: new Set(words(k)), w: new Set(words(k + ' ' + v)) }));
+
 export function offlineAnswer(q) {
-  const hit = OFFLINE.find(([re]) => re.test(q));
-  return hit ? hit[1]() : `Good question! My AI brain is napping right now — ask the real me at *${PROFILE.email}*.`;
+  const talk = SMALL_TALK.find(([re]) => re.test(q));
+  if (talk) return talk[1]();
+  const hit = OFFLINE.find(([re]) => re.test(q)) || GENERIC.find(([re]) => re.test(q));
+  if (hit) return hit[1]();
+  // search every fact and answer with the best match (first two sentences)
+  const qw = words(q);
+  let best = null, score = 0;
+  for (const f of INDEX) { const s = qw.filter((w) => f.w.has(w)).length + (qw.some((w) => f.kw.has(w)) ? 1 : 0); if (s > score) { score = s; best = f; } }
+  if (best && score >= 1) {
+    // answer with the sentence(s) of that fact that match best, not just its opening
+    const sentences = best.v.split(/(?<=[.!?])\s+/), scored = sentences.map((t, i) => ({ t, i, s: words(t).filter((w) => qw.includes(w)).length }));
+    const top = scored.reduce((a, b) => (b.s > a.s ? b : a), scored[0]);
+    return top.s > 0 ? sentences.slice(top.i, top.i + 2).join(' ') : sentences.slice(0, 2).join(' ');
+  }
+  return 'Hmm, I\'m not sure about that one. I know Pushkar\'s *projects*, *skills*, *experience* and how to *reach him* — try asking about *Kavach* or his *tech stack*!';
 }
 
 export const SUGGESTIONS = ['What did you build at MindreaderBio?', 'Are you open to internships?', 'What\'s your tech stack?', 'Tell me about Kavach'];
