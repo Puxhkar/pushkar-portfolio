@@ -13,12 +13,13 @@ export const PROFILE = {
   github: 'https://github.com/Puxhkar',
   linkedin: 'https://linkedin.com/in/pushkar-gupta',
   // ⚠️ confirm this line — it's what he'll say when asked about internships/jobs
-  availability: 'Open to internships and freelance projects — the best way to reach me is email.',
+  availability: 'Right now I\'m an AI Product Engineering Intern at Zeko AI, and I\'m always happy to hear about interesting roles and projects — email is the best way to reach me.',
 };
 
 export const FACTS = [
   ['education', 'B.E. in Artificial Intelligence & Machine Learning at Newton School of Technology (ADYPU), Pune, 2024–2028, CGPA 7.8/10. School: City Montessori School, Lucknow (Class XII 80%, Class X 89%).'],
-  ['experience', 'Freelance Developer for MindreaderBio.Tech (USA, remote) since Sep 2025: built an investor dashboard in Next.js + Tailwind CSS for tracking diversified stock portfolios and reading in-depth clinical analysis reports, focused on performance and data clarity.'],
+  ['zeko current job work', "Currently (May 2026 – present) I work at Zeko AI (zeko.ai), an AI hiring platform, as an AI Product Engineering Intern in Research & Development. AI Interview and AI Simulation: I built LiveKit real-time AI interviews and the AI Fluency simulation with Bloom's taxonomy prompts, and model-level proctoring using MediaPipe face mesh, posture, body and voice tracking. Microsoft Teams apps and bots: I published Zeko's AI interview app on the Teams Store with an AI co-pilot panel secured by Azure AD SSO, built a notification dashboard and admin panel inside Teams with Adaptive Cards for one-click hiring actions, and the co-pilot auto-joins Teams meetings via Recall.ai and streams live follow-ups to hiring managers. Voice AI and calling agents: I built POFU (post-offer follow-up) and ER calling agents on Vapi, Plivo and LiveKit, hardened for partner edge cases; screening agents that extract CTC, notice period and location; an AI caller test platform; and a WhatsApp screening agent covering QR code, job match, resume screening, voice call and AI interview. Security, infrastructure and DevOps: I drove ISO 27001, DPDP, GDPR and SOC 2 readiness with Mitigata (audits, policies, client reviews), and managed CI/CD, Argo CD and SigNoz observability while helping cut AI and infra costs. Design system and UI: I redesigned the candidate and client UI with well-defined design tokens, solved tough UX problems in data-heavy recruiter dashboards, and migrated shared components from Radix to Base UI with light and dark themes and automated design-rule checks. Computer vision and AI avatar: I ran face mesh in a web worker, led AI avatar R&D with Blender, Three.js and talking-head models, and built posture, gaze and tab-switch detection linked to recordings, plus transcript PII redaction. Zeko tech stack: Next.js, React, TypeScript, Python, FastAPI, MongoDB, Redis, Azure OpenAI, Langfuse, LiveKit, Vapi, Plivo, Recall.ai, Teams SDK, Azure AD, MediaPipe, Three.js, Blender, Docker, Kubernetes, Argo CD, SigNoz."],
+  ['experience mindreaderbio', 'Before Zeko, Sep 2025 – Feb 2026: Software Developer Intern (freelance, remote) at MindreaderBio.Tech (USA). I co-built an investment research and portfolio platform with stock management and risk warnings, built an investor dashboard in Next.js + Tailwind, team APIs and a reCAPTCHA lead pipeline, worked on Stripe subscriptions and NextAuth, led SEO (dynamic sitemaps, rich metadata, fast server rendering), built a Tiptap rich-text research editor with secure PDF delivery, an admin dashboard and a React Email + Resend campaign system, and prepared datasets and evaluation tasks for training AI models.'],
   ['digital home', 'My Digital Home (2026): a walkable 3D estate modelled in Blender and running in the browser with three.js and Rapier physics — walk, swim, ride a lift to a rooftop DJ lounge, and drive a Porsche 911 GT3 RS (up to ~220 km/h with boost).'],
   ['kavach', 'Kavach (2026, TypeScript): tests a voice agent before it meets real callers — AI callers that speak Indian languages (Gnani speech) stress-test the agent and score every call; it also works as a personal call shield. GitHub: github.com/Puxhkar/kavach'],
   ['splitr', 'Splitr.AI (Jan 2026): AI expense manager built from scratch — log expenses in plain English and the Google Gemini API categorises them. Next.js App Router, React 19, Clerk auth, Resend emails. Live: splitr-ecru.vercel.app'],
@@ -42,9 +43,11 @@ export function knowledgeText() {
 
 // ------------------------------------------------------------------ offline answers (keyword match)
 const OFFLINE = [
+  [/zeko|currently|current(ly)? (job|role|work|company)|right now|where (do|are|is) (you|he|pushkar) (work|intern)|work(ing)? (at|for)|your (job|company|employer|internship|role)|what do you do( now)?\b|where.*(working|work)\b/i, () => 'Right now I\'m an *AI Product Engineering Intern* at *Zeko AI*, an AI hiring platform (since May 2026). I build *real-time AI interviews*, *voice calling agents*, Zeko\'s *Microsoft Teams app* and co-pilot, and proctoring with computer vision — plus security compliance and DevOps.'],
   [/intern|hire|job|availab|freelanc|work with|opportunit|open to/i, () => `${PROFILE.availability} Email *${PROFILE.email}* and the real me will reply.`],
   [/contact|email|reach|mail|linkedin|github/i, () => `Easiest is email: *${PROFILE.email}*. Code lives on GitHub at *github.com/Puxhkar*.`],
-  [/mindreader|freelance|experience|client|dashboard/i, () => 'At *MindreaderBio.Tech* I built an investor dashboard in Next.js + Tailwind — portfolio tracking plus in-depth clinical analysis reports.'],
+  [/mindreader|freelance|client|dashboard/i, () => 'At *MindreaderBio.Tech* (Sep 2025 – Feb 2026, remote) I co-built an investment research platform: an investor dashboard in Next.js + Tailwind, Stripe subscriptions, SEO and a research editor.'],
+  [/experience|work history|worked|companies|internships? (have|did)/i, () => 'Now: *AI Product Engineering Intern* at *Zeko AI* (May 2026 – present) — AI interviews, voice agents, Teams apps. Before that: *Software Developer Intern* at *MindreaderBio.Tech* (USA, Sep 2025 – Feb 2026).'],
   [/porsche|estate|digital home|3d|blender|three/i, () => 'My Digital Home is a 3D estate I modelled in *Blender* and run in the browser with three.js + Rapier. Yes, the *Porsche* is drivable.'],
   [/kavach|voice|call|agent|gnani/i, () => '*Kavach* sends AI callers that speak Indian languages to stress-test a voice agent and scores every call.'],
   [/splitr|expense|gemini|split/i, () => '*Splitr.AI* lets you log expenses in plain English and the Gemini API sorts them. Next.js, Clerk and Resend.'],
@@ -63,7 +66,7 @@ const SMALL_TALK = [
 ];
 // generic questions, checked after the specific topics
 const GENERIC = [
-  [/who (is|'?s) pushkar|tell me about (pushkar|him)|introduce|summary|about pushkar/i, () => 'Pushkar is an *AI & ML engineering student* in Pune who builds full-stack products, *voice agents* and *3D web worlds* — and freelances for MindreaderBio.Tech.'],
+  [/who (is|'?s) pushkar|tell me about (pushkar|him)|introduce|summary|about pushkar/i, () => 'Pushkar is an *AI & ML engineering student* in Pune and an *AI Product Engineering Intern* at *Zeko AI*, building AI interviews and voice agents — plus full-stack products and *3D web worlds* on the side.'],
   [/(what|which).*(project|built|build|made|work)|your (work|projects)|portfolio/i, () => 'Highlights: *My Digital Home* (a drivable 3D estate), *Kavach* (tests voice agents), *Splitr.AI* (AI expense splitter) and *StudentCodeBox* (a coding platform). Ask about any of them!'],
 ];
 const STOP = new Set('a an the is are was were be to of in on at for and or but with about me my you your he his him i do does did can could would should what which who whom how when where why tell know please this that it its from by as any some'.split(' '));
@@ -88,7 +91,7 @@ export function offlineAnswer(q) {
   return 'Hmm, I\'m not sure about that one. I know Pushkar\'s *projects*, *skills*, *experience* and how to *reach him* — try asking about *Kavach* or his *tech stack*!';
 }
 
-export const SUGGESTIONS = ['What did you build at MindreaderBio?', 'Are you open to internships?', 'What\'s your tech stack?', 'Tell me about Kavach'];
+export const SUGGESTIONS = ['Where are you working right now?', 'Are you open to internships?', 'What\'s your tech stack?', 'Tell me about Kavach'];
 
 // skills that fly out when you slap him (Simple Icons slugs) — in the order they pop out
 export const SKILLS = [
