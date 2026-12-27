@@ -3,7 +3,7 @@
 import puppeteer from 'puppeteer-core';
 const [, , out, wav] = process.argv;
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new',
-  args: ['--use-angle=metal', '--enable-gpu', '--hide-scrollbars', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`, '--autoplay-policy=no-user-gesture-required'] });
+  args: ['--use-angle=metal', '--enable-gpu', '--hide-scrollbars', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`] });
 const p = await b.newPage(); await p.setViewport({ width: 1440, height: 900 });
 const logs = [];
 p.on('pageerror', (e) => logs.push('pageerror ' + e.message)); p.on('console', (m) => { if (m.type() === 'error') logs.push('console ' + m.text()); });
@@ -26,10 +26,13 @@ await p.goto('http://127.0.0.1:5180/', { waitUntil: 'networkidle0' });
 await p.evaluate(() => { try { localStorage.removeItem('mp-voice-consent'); } catch {} });
 await p.reload({ waitUntil: 'networkidle0' });
 await p.waitForFunction(() => !document.getElementById('boot'), { timeout: 20000 });
-await p.waitForFunction(() => { const c = document.querySelector('.voice-card'); return c && !c.hidden; }, { timeout: 15000 });
-await sleep(700); await p.screenshot({ path: out + '_card.png' });
-await p.click('.voice-card [data-yes]'); await sleep(3500);
-await p.screenshot({ path: out + '_intro.png' });
+// he asks for the mic on entry (auto-allowed here), then runs the speaker check; headless has no speakers → "volume off"
+await p.waitForFunction(() => { const h = document.querySelector('.mascot-hp'); return (h && !h.hidden) || /Spidy/.test(document.querySelector('.mascot-bubble__text')?.textContent || ''); }, { timeout: 25000 }).catch(() => logs.push('no volume prompt / intro'));
+logs.push('state: ' + await p.evaluate(() => `bubble="${document.querySelector('.mascot-bubble__text')?.textContent}" hp=${!document.querySelector('.mascot-hp').hidden} consent=${localStorage.getItem('mp-voice-consent')}`));
+await sleep(500); await p.screenshot({ path: out + '_card.png' });
+if (await p.evaluate(() => !document.querySelector('.mascot-hp').hidden)) await p.click('.mascot-hp');
+await sleep(3500); await p.screenshot({ path: out + '_intro.png' });
+logs.push('intro: ' + await p.evaluate(() => document.querySelector('.mascot-bubble__text')?.textContent));
 await p.evaluate(() => { const f = window.fetch; window.fetch = async (u, o) => { if (String(u).includes('/api/stt')) { const ab = await o.body.arrayBuffer(); let s = ''; new Uint8Array(ab).forEach((x) => { s += String.fromCharCode(x); }); window.__wav = btoa(s); } return f(u, o); }; });
 await p.evaluate(() => { window.__fakeMic = true; });
 await p.keyboard.down('Meta'); await sleep(1200); await p.screenshot({ path: out + '_listen.png' });

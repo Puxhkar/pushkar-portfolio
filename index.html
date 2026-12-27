@@ -274,21 +274,16 @@
   <div class="mascot-hit" role="button" tabindex="0" aria-haspopup="menu" aria-label="Mini Pushkar, the site mascot. Press Enter for tricks. With a mouse: click to poke, drag to throw, triple-click for tricks."></div>
   <div class="mascot-bubble" role="dialog" aria-label="Mini Pushkar">
     <div class="mascot-bubble__body">
+      <button type="button" class="mascot-x" data-close aria-label="Close">✕</button>
       <p class="mascot-bubble__text" aria-live="polite"></p>
       <div class="mascot-chat" hidden>
         <p class="mascot-chat__q" hidden></p>
-        <div class="mascot-chat__chips"></div>
-        <form autocomplete="off">
-          <label class="sr-only" for="mp-ask">Ask Mini Pushkar a question</label>
-          <input id="mp-ask" name="q" maxlength="400" placeholder="Ask about my work…" enterkeyhint="send" />
-          <button type="submit" aria-label="Send">↵</button>
+        <form class="mascot-bar" autocomplete="off">
+          <button type="button" class="mascot-bar__mic" aria-label="Hold to talk to Spidy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <label class="sr-only" for="mp-ask">Ask Spidy a question</label>
+          <input id="mp-ask" name="q" maxlength="400" placeholder="Hold 🎙 to talk, or type…" enterkeyhint="send" />
+          <button type="submit" class="mascot-bar__send" aria-label="Send">↵</button>
         </form>
-        <div class="mascot-chat__foot">
-          <button type="button" data-voice aria-pressed="false">🔈 Voice off</button>
-          <button type="button" data-tricks>🎭 Tricks</button>
-          <button type="button" data-close aria-label="Close chat">✕ Close</button>
-        </div>
-        <p class="mascot-chat__note">AI answers (Claude) — may be imperfect. Email me for anything important.</p>
       </div>
       <div class="mascot-menu" hidden>
         <p>Pick a trick</p>
@@ -301,7 +296,7 @@
           <button value="chat" class="wide">💬 Ask me something</button>
         </div>
       </div>
-      <div class="mascot-actions"><button class="mascot-ask" type="button">💬 Ask me anything</button><button class="mascot-slap" type="button">👋 Slap me</button></div>
+      <div class="mascot-actions"><button class="mascot-ask" type="button">🎙 Talk to me</button><button class="mascot-slap" type="button">👋 Slap me</button><button class="mascot-hp" type="button" hidden>🎧 On headphones? Tap here</button></div>
     </div>
   </div>
   <button class="mute" type="button" aria-pressed="false" aria-label="Turn sound off" data-state="on">

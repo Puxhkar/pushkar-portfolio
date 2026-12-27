@@ -52,7 +52,7 @@ const OFFLINE = [
   [/mess|college|qr/i, () => '*MessMatee* digitised my college mess — QR entry, live orders and automatic reports.'],
   [/skill|stack|tech|language|know/i, () => 'Mostly *TypeScript, React/Next.js, Node, PostgreSQL* and Python — plus three.js and Blender for the fun stuff.'],
   [/study|college|degree|education|cgpa|school|newton/i, () => 'B.E. in *AI & ML* at Newton School of Technology, Pune (2024–28), CGPA 7.8.'],
-  [/who|about|yourself|you\b/i, () => 'I\'m Mini Pushkar — the dotty version of *Pushkar Gupta*, an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
+  [/spidy|your name|who|about|yourself|you\b/i, () => 'I\'m *Spidy*, Pushkar\'s assistant — call me Spidy or Pushkar. He\'s an AI & ML student who builds full-stack products, voice agents and 3D worlds.'],
 ];
 export function offlineAnswer(q) {
   const hit = OFFLINE.find(([re]) => re.test(q));

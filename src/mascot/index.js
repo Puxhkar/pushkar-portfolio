@@ -8,7 +8,7 @@ import { createSound } from './sound.js';
 import { createCoffee } from './coffee.js';
 import { createSlap } from './slap.js';
 import { createVoice } from './voice.js';
-import { offlineAnswer, SUGGESTIONS } from './knowledge.js';
+import { offlineAnswer } from './knowledge.js';
 
 // =====================================================================================================
 // Mini-Pushkar lives on a fixed, full-screen canvas above the page. Sections tell him where to stand
@@ -279,22 +279,18 @@ export function createMascotLayer({ loader = false } = {}) {
   menu.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; closeMenu(); TRICKS[b.value]?.(); });
 
   // ------------------------------------------------------------------ "Ask Mini Pushkar" — chat with Claude, answers stream into the bubble
-  const input = chat.querySelector('input'), form = chat.querySelector('form'), chips = chat.querySelector('.mascot-chat__chips');
-  const qLine = chat.querySelector('.mascot-chat__q'), voiceBtn = chat.querySelector('[data-voice]');
+  // one compact bar: hold the mic (or ⌘) to talk, or type — answers appear above it and Spidy says them out loud
+  const input = chat.querySelector('input'), form = chat.querySelector('form'), bar = chat.querySelector('.mascot-bar');
+  const qLine = chat.querySelector('.mascot-chat__q');
   text.before(qLine);                // show the visitor's question above the answer
-  const history = []; let busy = false, voiceOn = store.get('mp-voice') === '1';
-  chips.innerHTML = SUGGESTIONS.map((s) => `<button type="button">${esc(s)}</button>`).join('');
-  chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+  const history = []; let busy = false;
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
-  chat.querySelector('[data-close]').addEventListener('click', closeChat);
-  chat.querySelector('[data-tricks]').addEventListener('click', openMenu);
+  bubble.querySelector('[data-close]').addEventListener('click', closeChat);
   askBtn.querySelector('.mascot-ask').addEventListener('click', openChat);
   askBtn.querySelector('.mascot-slap').addEventListener('click', enterSlap);
+  const hpBtn = askBtn.querySelector('.mascot-hp'); let hpAction = null;
+  hpBtn.addEventListener('click', () => hpAction?.());
   document.querySelectorAll('[data-ask]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openChat(); }));
-  const setVoice = (on) => { voiceOn = on; store.set('mp-voice', on ? '1' : '0'); voiceBtn.setAttribute('aria-pressed', on); voiceBtn.textContent = on ? '🔊 Voice on' : '🔈 Voice off'; if (!on) speechSynthesis?.cancel?.(); };
-  setVoice(voiceOn && 'speechSynthesis' in window);
-  if (!('speechSynthesis' in window)) voiceBtn.hidden = true;
-  voiceBtn.addEventListener('click', () => setVoice(!voiceOn));
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (slap.active) slap.exit(); else if (!menu.hidden) closeMenu(); else if (chatOpen) closeChat(); }
     if (e.key === '/' && !chatOpen && !/input|textarea/i.test(document.activeElement?.tagName)) { e.preventDefault(); openChat(); }
@@ -306,7 +302,7 @@ export function createMascotLayer({ loader = false } = {}) {
     chatOpen = true; autoHide?.kill(); tempTimer?.kill(); qLine.hidden = !history.length;
     show(); bubble.classList.add('is-chat'); menu.hidden = true; text.hidden = false; chat.hidden = false; askBtn.hidden = true;
     if (quiet) return;                          // the voice assistant fills the bubble itself
-    if (!history.length) { qLine.hidden = true; chips.hidden = false; typeInto(text, fmt('Ask me anything about my *work*, *projects* or *availability* 👇'), 58); }
+    if (!history.length) { qLine.hidden = true; typeInto(text, fmt('Ask me anything about *Pushkar* 👇'), 30); }
     play('wave');
     setTimeout(() => input.focus({ preventScroll: true }), 60);
   }
@@ -314,9 +310,9 @@ export function createMascotLayer({ loader = false } = {}) {
     chatOpen = false; bubble.classList.remove('is-chat'); chat.hidden = true; qLine.hidden = true; brain.thinking(false); speechSynthesis?.cancel?.();
     if (base) say(base); askBtn.hidden = false;
   }
-  async function ask(q, { voice = false } = {}) {
+  async function ask(q, { spoken = false } = {}) {
     q = (q || '').trim().slice(0, 400); if (!q || busy) return '';
-    busy = true; input.value = ''; chips.hidden = true; sound.send();
+    busy = true; input.value = ''; sound.send();
     qLine.hidden = false; qLine.textContent = `You: ${q}`;
     history.push({ role: 'user', content: q });
     text.innerHTML = '<span class="dots" aria-label="thinking"><i></i><i></i><i></i></span>';
@@ -342,20 +338,9 @@ export function createMascotLayer({ loader = false } = {}) {
     if (!live) typeInto(text, fmt(esc(answer)), answer.replace(/\*/g, '').length);
     history.push({ role: 'assistant', content: answer });
     if (/thank|awesome|great|cool|nice/i.test(q)) play('thumbs'); else brain.face({ eyes: 'happy', mouth: 'smile' }, 900);
-    if (!voice) speak(answer);                 // spoken questions get answered by the voice assistant (voice.js)
-    busy = false; if (!voice) input.focus({ preventScroll: true });
+    if (!spoken && voice.enabled) voice.speakOut(answer);      // typed questions are answered out loud too (spoken ones by voice.js)
+    busy = false; if (!spoken) input.focus({ preventScroll: true });
     return answer;
-  }
-  function speak(t) {
-    if (!voiceOn || sound.muted || !('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t.replace(/\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ''));
-    const voices = speechSynthesis.getVoices();
-    u.voice = voices.find((v) => /en-IN/i.test(v.lang)) || voices.find((v) => /en-GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang)) || null;
-    u.pitch = 1.35; u.rate = 1.06;
-    u.onboundary = () => { brain.say(260); dirty = true; };
-    u.onstart = () => brain.say(600);
-    speechSynthesis.speak(u);
   }
 
   // ------------------------------------------------------------------ mute button (remembered)
@@ -507,17 +492,22 @@ export function createMascotLayer({ loader = false } = {}) {
   const heroTarget = () => ({ x: pos.x, y: pos.y, r: pos.r });
 
   // ------------------------------------------------------------------ 🎙️ voice assistant (see voice.js)
-  const voice = createVoice({ brain, sound, say: (t, o) => say(t, o), openChat, ask, ui: {
+  const voice = createVoice({ brain, sound, say: (t, o) => say(t, o), openChat, ask, micEl: chat.querySelector('.mascot-bar__mic'), ui: {
     listening(on) {
-      if (on) { openChat({ quiet: true }); typing?.kill(); chips.hidden = true; qLine.hidden = false; qLine.textContent = '🎙️ Listening…'; text.innerHTML = '<span class="dots" aria-label="listening"><i></i><i></i><i></i></span>'; brain.face({ eyes: 'open', mouth: 'o', brows: [0.14, 0.14] }, 25000); }
+      bar.classList.toggle('is-rec', on); input.placeholder = on ? 'Listening… let go to send' : placeholder;
+      if (on) { openChat({ quiet: true }); typing?.kill(); qLine.hidden = false; qLine.textContent = '🎙️ Listening…'; text.innerHTML = '<span class="dots" aria-label="listening"><i></i><i></i><i></i></span>'; brain.face({ eyes: 'open', mouth: 'o', brows: [0.14, 0.14] }, 25000); }
       else brain.face({}, 1);
       dirty = true;
     },
     heard(t) { qLine.hidden = false; qLine.textContent = t === '…' ? '🎙️ Got it — thinking…' : `You: ${t}`; },
     reply(t) { typeInto(text, fmt(esc(t)), t.replace(/\*/g, '').length); },
+    level(v) { bar.style.setProperty('--lvl', v.toFixed(2)); },
+    headphones(show, action) { hpBtn.hidden = !show; hpAction = action || null; },
   } });
-  window.pushkar.voice = () => { voice.offer({ force: true }); return '🎙️ voice'; };
-  if (!loader) gsap.delayedCall(4, () => voice.offer());
+  const placeholder = 'Hold 🎙 to talk, or type…';
+  input.placeholder = placeholder;
+  window.pushkar.voice = () => { voice.ready(); return '🎙️ voice'; };
+  if (!loader) gsap.delayedCall(3, () => voice.ready());
   function land({ helmet = false } = {}) {
     landing = false; dr.uniforms.uDevelop.value = 1; dirty = true;
     brain.hiccup(); sound.thud(); bubbleHidden = true;
@@ -526,11 +516,11 @@ export function createMascotLayer({ loader = false } = {}) {
       rig.items.helmet.visible = true; rig.items.helmet.scale.setScalar(1); brain.state.wearing.add('helmet'); rig.hairTufts.forEach((t) => { t.visible = false; });
       gsap.delayedCall(1.1, () => { brain.undress('helmet'); sound.unpop(); });
       gsap.delayedCall(1.4, () => { play('wave', -1); if (base) say(base); });
-      gsap.delayedCall(4.2, () => voice.offer());          // then he offers to talk out loud
+      gsap.delayedCall(2.4, () => voice.ready());          // then: speaker check → he introduces himself out loud
       return;
     }
     gsap.delayedCall(0.25, () => { play('wave', -1); if (base) say(base); });
-    gsap.delayedCall(3.2, () => voice.offer());
+    gsap.delayedCall(1.6, () => voice.ready());
   }
   return { brain, say, measure, openChat, heroTarget, land, get ready() { return smooth.init; } };
 }
