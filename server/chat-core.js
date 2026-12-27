@@ -6,6 +6,7 @@
 // =====================================================================================================
 import Anthropic from '@anthropic-ai/sdk';
 import { knowledgeText } from '../src/mascot/knowledge.js';
+import { hasGemini, streamGemini } from './gemini.js';
 
 const MODEL = 'claude-opus-5-5';
 const MAX_INPUT = 400, MAX_TURNS = 8, MAX_TURN_CHARS = 800;
@@ -56,11 +57,19 @@ const hasKey = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_A
  */
 export async function handleChat({ body, ip, send }) {
   // 'offline' / 'rate_limited' come back as 200 + JSON so browsers don't log them as errors; the page then answers from its fact sheet
-  if (!hasKey()) return send.json(200, { offline: true, reason: 'ANTHROPIC_API_KEY is not set' });
+  if (!hasGemini() && !hasKey()) return send.json(200, { offline: true, reason: 'no AI key set (GEMINI_API_KEY or ANTHROPIC_API_KEY)' });
   const { msgs, error } = cleanMessages(body);
   if (error) return send.json(200, { offline: true, reason: error });
   const limited = allow(ip || 'anon');
   if (limited) return send.json(200, { offline: true, reason: 'rate_limited', scope: limited });
+
+  // Gemini (free tier) when GEMINI_API_KEY is set; headers go out with the first word, so a total failure can still fall back
+  if (hasGemini()) {
+    let started = false;
+    const ok = await streamGemini({ system: SYSTEM, messages: msgs, onText: (t) => { if (!started) { started = true; send.start(); } send.text(t); } });
+    if (ok) return send.end();
+    if (!hasKey()) return send.json(200, { offline: true, reason: 'gemini_unavailable' });
+  }
 
   client ||= new Anthropic();
   send.start();

@@ -27,7 +27,7 @@ export const FACTS = [
   ['more projects', 'Also: Virtual Space (2D spatial virtual office with proximity voice/video and private rooms), MediCore (book doctors and appointments, live demo), and my first 3D portfolio built with React Three Fiber.'],
   ['skills', 'Languages: Python, TypeScript, JavaScript, SQL, HTML, CSS. Frontend: React, Next.js, Tailwind. Backend: Node.js, Express, PostgreSQL, Prisma, MySQL, MongoDB. Also three.js, Blender, GSAP, voice agents and LLM APIs.'],
   ['achievements', 'Web Dev Competition Certificate of Achievement (NIRMAN Dev Club, NST-ADYPU, Jan 2025). Completed Hacktoberfest 2025. Takes part in IMS Olympiads. Volunteers with NGOs that care for cats and dogs.'],
-  ['this site', 'This portfolio: Vite, three.js, GSAP ScrollTrigger + SplitText and Lenis. I (the mascot) am built from code — no model file — and drawn with a dither shader in red, black and paper dots. The chat runs on Claude.'],
+  ['this site', 'This portfolio: Vite, three.js, GSAP ScrollTrigger + SplitText and Lenis. I (the mascot) am built from code — no model file — and drawn with a dither shader in red, black and paper dots. My brain runs on Google Gemini and my voice (speech-to-text and text-to-speech) on Gnani.'],
 ];
 
 export function knowledgeText() {

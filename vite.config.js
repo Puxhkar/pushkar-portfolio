@@ -20,7 +20,7 @@ function chatApi() {
 }
 
 export default defineConfig(({ mode }) => {
-  Object.assign(process.env, loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'CHAT_', 'GNANI_']));
+  Object.assign(process.env, loadEnv(mode, process.cwd(), ['ANTHROPIC_', 'CHAT_', 'GNANI_', 'GEMINI_']));
   return {
     plugins: [chatApi()],
     build: { target: 'es2022', chunkSizeWarningLimit: 700 },
